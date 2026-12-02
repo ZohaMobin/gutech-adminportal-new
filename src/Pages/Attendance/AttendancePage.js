@@ -10,6 +10,7 @@ import "./AttendancePage.css";
 import AttendanceTabs from "./AttendanceTabs";
 import LowAttendance from "./LowAttendance";
 import useLowAttendance from "./useLowAttendance";
+import ClosedDays from "./ClosedDays";
 import { InlineAlert } from '../../Components/ErrorState/ErrorState';
 
 const signedInName = () => {
@@ -613,12 +614,14 @@ const AttendancePage = () => {
   const low = useLowAttendance(selectedAcademicTermId ? `${apiUrl}/api/admin/attendance/low?academicYearId=${selectedAcademicTermId}` : null);
   const lowCount = low.loading || low.error || !selectedAcademicTermId ? null : new Set(low.rows.map((r) => r.studentId)).size;
   const openTab = (next) => { setTab(next); if (next === "low") low.reload(); };
+  // Adding or removing a day changes what counts, so both other tabs ask again.
+  const daysChanged = () => { low.reload(); if (selectedCourse) fetchCourseAttendance(selectedCourse._id || selectedCourse.id); };
 
   return (
     <div className="attendance-page page-shell">
       <PageHeader
         title="Attendance"
-        subtitle={tab === "low" ? "Students below the 75% minimum" : "Choose an academic term first, then inspect attendance course-wise"}
+        subtitle={tab === "low" ? "Students below the 75% minimum" : tab === "days" ? "Days with no classes, for the whole university" : "Choose an academic term first, then inspect attendance course-wise"}
         actions={
           tab === "register" && selectedCourse && sections.some((section) => {
           const sectionId = section.id || section._id;
@@ -655,6 +658,8 @@ const AttendancePage = () => {
           }
         />
       )}
+
+      {tab === "days" && <ClosedDays apiUrl={apiUrl} onChanged={daysChanged} />}
 
       {/* The register stays mounted while the other tab is open, so the chosen course and section are kept. */}
       <div hidden={tab !== "register"}>
