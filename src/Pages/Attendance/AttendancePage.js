@@ -7,7 +7,14 @@ import toast from "react-hot-toast";
 import { formatSectionTeachers } from "../../utils/sectionTeachers";
 import Loading from "../../Components/Loading/Loading";
 import "./AttendancePage.css";
+import AttendanceTabs from "./AttendanceTabs";
+import LowAttendance from "./LowAttendance";
+import useLowAttendance from "./useLowAttendance";
 import { InlineAlert } from '../../Components/ErrorState/ErrorState';
+
+const signedInName = () => {
+  try { return JSON.parse(sessionStorage.getItem("adminUser"))?.name || "Administrator"; } catch { return "Administrator"; }
+};
 
 const getAttendanceItems = (payload) => {
   if (Array.isArray(payload)) {
@@ -601,13 +608,19 @@ const AttendancePage = () => {
     fetchCourses(selectedAcademicTermId);
   }, [selectedAcademicTermId]);
 
+  // Loaded with the page, so the tab can say how many students are on it.
+  const [tab, setTab] = useState("register");
+  const low = useLowAttendance(selectedAcademicTermId ? `${apiUrl}/api/admin/attendance/low?academicYearId=${selectedAcademicTermId}` : null);
+  const lowCount = low.loading || low.error || !selectedAcademicTermId ? null : new Set(low.rows.map((r) => r.studentId)).size;
+  const openTab = (next) => { setTab(next); if (next === "low") low.reload(); };
+
   return (
     <div className="attendance-page page-shell">
       <PageHeader
         title="Attendance"
-        subtitle="Choose an academic term first, then inspect attendance course-wise"
+        subtitle={tab === "low" ? "Students below the 75% minimum" : "Choose an academic term first, then inspect attendance course-wise"}
         actions={
-          selectedCourse && sections.some((section) => {
+          tab === "register" && selectedCourse && sections.some((section) => {
           const sectionId = section.id || section._id;
           const sectionData = sectionAttendanceData[sectionId];
           return sectionData && sectionData.students.length > 0 && Object.keys(sectionData.attendanceData || {}).length > 0;
@@ -620,6 +633,31 @@ const AttendancePage = () => {
         }
       />
 
+      <AttendanceTabs tab={tab} onChange={openTab} count={lowCount} />
+
+      {tab === "low" && (
+        <LowAttendance
+          variant="admin"
+          rows={low.rows}
+          loading={low.loading}
+          error={low.error}
+          onRetry={low.reload}
+          termName={selectedAcademicTerm ? getTermDisplayName(selectedAcademicTerm) : ""}
+          generatedBy={signedInName()}
+          termFilter={
+            <label className="la-f">
+              <span>Academic term</span>
+              <select value={selectedAcademicTermId} onChange={(e) => handleAcademicTermChange(e.target.value)}>
+                <option value="">Select academic term</option>
+                {academicTerms.map((term) => <option key={term._id} value={term._id}>{getTermDisplayName(term)} · {getTermStatusLabel(term.status)}</option>)}
+              </select>
+            </label>
+          }
+        />
+      )}
+
+      {/* The register stays mounted while the other tab is open, so the chosen course and section are kept. */}
+      <div hidden={tab !== "register"}>
       <InlineAlert message={error} />
 
       <section className="att-filters" aria-label="Find a course">
@@ -838,6 +876,7 @@ const AttendancePage = () => {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
