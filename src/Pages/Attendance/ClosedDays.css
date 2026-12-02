@@ -1,0 +1,22 @@
+/* "Holidays & exams" tab of Attendance. Table, buttons and dialogs are the portal's shared ones. */
+.cd { min-width: 0; text-align: left; }
+.cd-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; margin-bottom: 0.75rem; }
+.cd-bar p { margin: 0; font-size: 0.85rem; color: #6b7280; }
+.cd-name { font-weight: 600; overflow-wrap: anywhere; }
+.cd-table tr.is-past td { color: #6b7280; }
+.cd-type { display: inline-block; padding: 0.12rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.cd-type.is-holiday { background: rgba(153, 29, 32, 0.1); color: #991D20; }
+.cd-type.is-exam { background: #e8eefc; color: #2f4a9c; }
+.cd-now { display: inline-block; margin-left: 0.5rem; padding: 0.02rem 0.45rem; border-radius: 999px; background: #fff4dc; color: #8a5a00; font-size: 0.7rem; font-weight: 600; }
+.cd-actions { display: flex; gap: 0.5rem; }
+.cd-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; }
+
+@media (max-width: 767px) {
+  .cd-table thead { display: none; }
+  .cd-table, .cd-table tbody, .cd-table tr, .cd-table td { display: block; width: 100%; box-sizing: border-box; }
+  .cd-table tr { padding: 0.5rem 0; border-bottom: 1px solid #e8eaee; }
+  .cd-table.pk-table td { padding: 0.25rem 1rem; border: 0; }
+  .cd-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #94a3b8; }
+  .cd-table td.cd-actions { display: flex; padding-top: 0.5rem; }
+  .cd-dates { grid-template-columns: 1fr; }
+}
