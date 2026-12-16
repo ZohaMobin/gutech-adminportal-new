@@ -1,0 +1,115 @@
+/* Attendance tab of a student's profile: period + downloads, three headline figures, then one row per course. */
+.sar { display: grid; gap: 1rem; min-width: 0; text-align: left; }
+.sar button { margin: 0; font-family: inherit; text-transform: none; letter-spacing: normal; box-shadow: none; transform: none; }
+.sar button:hover { transform: none; }
+
+.sar-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; padding: 0.85rem 1rem; background: #fff; border: 1px solid #e8eaee; border-radius: 0.85rem; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+.sar-presets { display: inline-flex; padding: 3px; background: #eef0f4; border-radius: 999px; }
+.sar .sar-presets button { width: auto; height: 2.1rem; padding: 0 0.95rem; border: 0; border-radius: 999px; background: none; color: #6b7280; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.sar .sar-presets button:hover { background: none; color: #111827; }
+.sar .sar-presets button.is-on { background: #fff; color: var(--primary-color); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1); }
+
+.sar-dates { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.sar-dates label { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; height: 2.4rem; padding: 0 0.7rem; background: #fff; border: 1px solid #dfe3e8; border-radius: 0.55rem; transition: border-color 0.15s, box-shadow 0.15s; }
+.sar-dates label:focus-within { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12); }
+.sar-dates label span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #8a919c; }
+.sar-dates input[type="date"] { width: 8.4rem; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; font: inherit; font-size: 0.86rem; color: #111827; }
+
+.sar-actions { display: flex; gap: 0.5rem; margin-left: auto; }
+.sar .sar-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: auto; height: 2.4rem; padding: 0 0.95rem; border: 1px solid #dfe3e8; border-radius: 0.55rem; background: #fff; color: #374151; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.sar .sar-btn:hover:not(:disabled) { background: #f7f8fa; border-color: #c9ced6; color: #111827; }
+.sar .sar-btn.is-primary { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.sar .sar-btn.is-primary:hover:not(:disabled) { background: var(--primary-color); border-color: var(--primary-color); color: #fff; filter: brightness(0.9); }
+.sar .sar-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sar :is(button, summary):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+
+.sar-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.75rem; }
+.sar-stat { display: flex; align-items: flex-start; gap: 0.8rem; min-width: 0; padding: 1rem 1.05rem; background: #fff; border: 1px solid #e8eaee; border-radius: 0.85rem; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+.sar-stat i { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.65rem; background: #f1f3f6; color: #4b5563; font-size: 1.05rem; }
+.sar-stat > div { display: grid; gap: 0.1rem; min-width: 0; }
+.sar-stat span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a919c; }
+.sar-stat strong { font-size: 1.4rem; font-weight: 700; line-height: 1.25; color: #111827; font-variant-numeric: tabular-nums; }
+.sar-stat small { font-size: 0.75rem; color: #6b7280; }
+.sar-stat.is-lead { border-color: var(--primary-tint-line); background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.07), rgba(var(--primary-rgb), 0.02) 70%), #fff; }
+.sar-stat.is-lead i { background: var(--primary-color); color: #fff; }
+.sar-stat.is-lead strong { color: var(--primary-color); }
+.sar-stat strong.is-good { color: #0f7a4f; }
+.sar-stat strong.is-low { color: #92600a; }
+.sar-stat strong.is-critical { color: #b91c1c; }
+
+.sar-card { background: #fff; border: 1px solid #e8eaee; border-radius: 0.85rem; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); overflow: hidden; container-type: inline-size; }
+.sar-card-head { padding: 0.9rem 1.1rem 0.75rem; }
+.sar .sar-card-head h3 { margin: 0; font-size: 1rem; font-weight: 650; color: #111827; text-align: left; }
+.sar-card-head p { margin: 0.2rem 0 0; font-size: 0.82rem; color: #6b7280; }
+
+.sar-cols, .sar .sar-row { display: grid; grid-template-columns: minmax(0, 1fr) 4.3rem 3.2rem 4.1rem 3.6rem 6.2rem 6.6rem 1.25rem; align-items: center; column-gap: 0.5rem; }
+.sar-cols { padding: 0.55rem 1.1rem; background: #f8fafc; border-block: 1px solid #eef0f3; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #8a919c; }
+.sar-num, .sar-pct { text-align: center; }
+.sar-last { text-align: right; white-space: nowrap; }
+.sar-list { list-style: none; margin: 0; padding: 0; }
+.sar-course { border-bottom: 1px solid #eef0f3; }
+.sar-course:last-child { border-bottom: 0; }
+.sar .sar-row { width: 100%; height: auto; padding: 0.75rem 1.1rem; border: 0; border-radius: 0; background: #fff; color: #1f2937; font-size: 0.88rem; font-weight: 400; text-align: left; cursor: pointer; transition: background 0.15s; }
+.sar .sar-row:hover:not(:disabled), .sar .is-open > .sar-row { background: #fafbfc; color: #1f2937; }
+.sar .sar-row:disabled { cursor: default; opacity: 1; }
+.sar .sar-row:focus-visible { outline-offset: -2px; }
+.sar-title { display: grid; gap: 0.15rem; min-width: 0; }
+.sar-title strong { font-weight: 600; overflow-wrap: anywhere; }
+.sar-title small { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; font-size: 0.76rem; color: #6b7280; }
+.sar-tag { padding: 0.05rem 0.45rem; border-radius: 999px; background: #fff4dc; color: #8a5a00; font-size: 0.68rem; font-style: normal; font-weight: 650; }
+.sar-row .sar-num { font-variant-numeric: tabular-nums; }
+.sar-row .sar-last { font-size: 0.82rem; color: #4b5563; }
+.sar-muted { font-size: 0.74rem; color: #8a919c; }
+.sar-badge { display: inline-block; min-width: 3.6rem; padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
+.sar-badge.is-good { background: #e7f7ee; color: #0f7a4f; }
+.sar-badge.is-low { background: #fff4dc; color: #8a5a00; }
+.sar-badge.is-critical { background: rgba(239, 68, 68, 0.1); color: #b91c1c; }
+.sar-chevron { color: #9aa1ad; transition: transform 0.18s; }
+.is-open .sar-chevron { transform: rotate(180deg); }
+.sar-row:disabled .sar-chevron { visibility: hidden; }
+
+.sar-classes { list-style: none; margin: 0; padding: 0.35rem 1.1rem 0.9rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.4rem; background: #fafbfc; }
+.sar-class { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0.65rem; background: #fff; border: 1px solid #eef0f3; border-radius: 0.55rem; font-size: 0.82rem; color: #374151; font-variant-numeric: tabular-nums; }
+.sar-class small { color: #8a919c; }
+.sar-status { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 650; background: #eef0f4; color: #475569; }
+.sar-status.is-present { background: #e7f7ee; color: #0f7a4f; }
+.sar-status.is-late { background: #fff4dc; color: #8a5a00; }
+.sar-status.is-absent { background: rgba(239, 68, 68, 0.1); color: #b91c1c; }
+
+.sar-empty { display: grid; justify-items: center; gap: 0.45rem; padding: 2.5rem 1rem !important; text-align: center; }
+.sar-empty > svg { width: 2.6rem; height: 2.6rem; padding: 0.65rem; border-radius: 50%; background: #f1f3f6; color: #6b7280; }
+.sar-empty strong { font-size: 1rem; color: #111827; }
+.sar-empty p { margin: 0; font-size: 0.86rem; color: #6b7280; }
+.sar-empty .sar-btn { margin-top: 0.4rem; }
+.sar-note { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 0.7rem; font-size: 0.86rem; }
+.sar-note.is-error { background: #fdf0f0; color: #9f1c1c; border: 1px solid #f5dada; }
+.sar-note svg { flex: none; }
+
+@media (max-width: 1100px) {
+  .sar-stats { grid-template-columns: 1fr 1fr; }
+  .sar-stat.is-lead { grid-column: 1 / -1; }
+}
+
+/* Too narrow for eight columns: each course becomes a small card with labelled figures. */
+@container (max-width: 700px) {
+  .sar-cols { display: none; }
+  .sar .sar-row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0.65rem; }
+  .sar-title { grid-column: 1 / 4; grid-row: 1; }
+  .sar-row [data-label] { display: grid; gap: 0.15rem; justify-items: center; }
+  .sar-row [data-label]::before { content: attr(data-label); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9aa1ad; }
+  .sar-row .sar-pct, .sar-row .sar-last { grid-column: span 2; }
+  .sar-row .sar-last { text-align: center; }
+  .sar-chevron { grid-column: 4; grid-row: 1; justify-self: end; align-self: start; margin-top: 0.15rem; }
+  .sar-classes { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .sar-stats { grid-template-columns: 1fr; }
+  .sar-presets { display: flex; width: 100%; }
+  .sar .sar-presets button { flex: 1; padding: 0 0.4rem; }
+  .sar-dates, .sar-dates label, .sar-actions { width: 100%; box-sizing: border-box; }
+  .sar-dates input[type="date"] { flex: 1; width: auto; min-width: 0; }
+  .sar-dates label span { width: 2.6rem; }
+  .sar-actions { margin-left: 0; }
+  .sar .sar-btn { flex: 1; }
+}

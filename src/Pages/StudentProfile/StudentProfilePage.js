@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { FiChevronRight, FiMoreHorizontal, FiBookOpen, FiKey, FiClock } from "react-icons/fi";
+import { FiChevronRight, FiMoreHorizontal, FiBookOpen, FiCalendar, FiKey, FiClock } from "react-icons/fi";
 import Loading from "../../Components/Loading/Loading";
 import { showToast, TOAST_TYPES } from "../../Components/Toast/Toast";
 import { messageOf } from "../../utils/apiMessage";
@@ -8,6 +8,7 @@ import { DeactivateModal, ReactivateModal } from "../StudentDirectory/StudentAcc
 import { getEnrollment, initialsOf, plural, shortDate } from "../ManageEnrollment/enrollmentApi";
 import CoursesPanel from "./CoursesPanel";
 import PasswordTab from "./PasswordTab";
+import AttendanceTab from "./AttendanceTab";
 import HistoryList from "./HistoryList";
 import EditDetailsModal from "./EditDetailsModal";
 import "../Administrators/AdministratorsPage.css";
@@ -18,13 +19,14 @@ import ErrorState from '../../Components/ErrorState/ErrorState';
 
 const TABS = [
   { id: "courses", label: "Courses", icon: FiBookOpen },
+  { id: "attendance", label: "Attendance", icon: FiCalendar },
   { id: "password", label: "Password", icon: FiKey },
   { id: "history", label: "History", icon: FiClock },
 ];
 const LEAVE_WARNING = "You have unsaved course changes for this student. Leave without saving?";
 
 // One page per student: who they are and their status at the top (with account actions in the ⋯ menu), then their
-// courses, sign-in password and history as tabs. Reached from Student Directory or Manage Enrollment's search.
+// courses, attendance, sign-in password and history as tabs. Reached from Student Directory or Manage Enrollment's search.
 const StudentProfilePage = () => {
   const { studentId } = useParams();
   const [params, setParams] = useSearchParams();
@@ -149,6 +151,9 @@ const StudentProfilePage = () => {
       {/* Every panel stays mounted, so unsaved course changes survive a look at another tab. */}
       <div role="tabpanel" id="pf-panel-courses" aria-labelledby="pf-tab-courses" hidden={tab !== "courses"}>
         <CoursesPanel studentId={studentId} data={data} onSaved={(fresh) => setData(fresh)} onDirtyChange={onDirtyChange} />
+      </div>
+      <div role="tabpanel" id="pf-panel-attendance" aria-labelledby="pf-tab-attendance" hidden={tab !== "attendance"}>
+        <AttendanceTab student={student} active={tab === "attendance"} />
       </div>
       <div role="tabpanel" id="pf-panel-password" aria-labelledby="pf-tab-password" hidden={tab !== "password"}>
         <PasswordTab student={student} onIssued={(_id, issuedAt) => setData((d) => ({ ...d, student: { ...d.student, passwordIssuedAt: issuedAt || new Date().toISOString() } }))} />
