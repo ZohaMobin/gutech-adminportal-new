@@ -91,3 +91,14 @@ test("an open-ended period is described in words", () => {
   expect(periodOf({ from: "2026-10-01", to: "" })).toBe("From 1 Oct 2026");
   expect(periodOf({ from: "", to: "2026-10-31" })).toBe("Up to 31 Oct 2026");
 });
+
+test("a student moved between sections: each class names its section in the Excel file and the printed record", () => {
+  const moved = [{ key: "m", code: "CL101", name: "Lab", section: "A26-F → B26-F", term: "Fall 2026", dropped: false,
+    classes: [{ date: "2026-10-05", slot: 1, status: "present", section: "A26-F" }, { date: "2026-10-14", slot: 1, status: "absent", section: "B26-F" }] }];
+  const report = buildReport(moved, all);
+  const { summary, classes } = excelSheets(student, report, all, "2026-12-16");
+  expect(summary).toContainEqual(["CL101", "Lab", "A26-F → B26-F", "Fall 2026", 1, 0, 1, 0, 1, 2, "50%", "5 Oct 2026"]);
+  expect(classes[1][3]).toBe("A26-F");
+  expect(classes[2][3]).toBe("B26-F");
+  expect(printHtml(student, report, all, "2026-12-16", "/gulogo.svg")).toMatch(/14 Oct 2026 · B26-F/);
+});

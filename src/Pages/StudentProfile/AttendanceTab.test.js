@@ -146,3 +146,12 @@ test("Print / PDF puts the record in a frame for the browser's print dialog", as
   expect(frame.srcdoc).toMatch(/Ali Ahmad/);
   frame.remove();
 });
+
+test("a moved student's course shows the section path and each class its section", async () => {
+  axios.get.mockResolvedValue({ data: { term: payload.term, courses: [{ key: "m", code: "CL101", name: "Lab", section: "A26-F → B26-F", term: "Fall 2026", dropped: false,
+    classes: [cls("2026-10-05", "present"), cls("2026-10-14", "absent")].map((c, i) => ({ ...c, section: i ? "B26-F" : "A26-F" })) }] } });
+  await render();
+  expect(container.textContent).toMatch(/Section A26-F → B26-F/);
+  await click(container.querySelector(".sar-course button"));
+  expect([...container.querySelectorAll(".sar-class")].map((c) => c.textContent)).toEqual([expect.stringMatching(/5 Oct 2026.*A26-F.*Present/), expect.stringMatching(/14 Oct 2026.*B26-F.*Absent/)]);
+});

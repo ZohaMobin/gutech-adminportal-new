@@ -76,7 +76,7 @@ export function excelSheets(student, report, range, today) {
   const classes = report.rows
     .flatMap((r) => r.classes.map((c) => ({ ...c, course: r })))
     .sort((a, b) => a.date.localeCompare(b.date) || (a.course.code || "").localeCompare(b.course.code || "") || a.slot - b.slot)
-    .map((c) => [formatDay(c.date), c.course.code, c.course.name, c.course.section, c.slot, STATUS_LABEL[c.status] || c.status]);
+    .map((c) => [formatDay(c.date), c.course.code, c.course.name, c.section || c.course.section, c.slot, STATUS_LABEL[c.status] || c.status]);
   return { summary, classes: [["Date", "Course code", "Course", "Section", "Class", "Status"], ...classes] };
 }
 
@@ -123,7 +123,7 @@ export function printHtml(student, report, range, today, logoUrl) {
     <td>${r.present}</td><td>${r.late}</td><td>${r.absent}</td><td>${r.leave}</td><td>${percentText(r.percentage)}</td><td>${esc(formatDay(r.lastPresent) || "—")}</td></tr>`).join("");
   const detail = report.rows.filter((r) => r.classes.length).map((r) => `<div class="course">
     <h3>${esc([r.code, r.name].filter(Boolean).join(" · "))}</h3>
-    <div class="classes">${r.classes.map((c) => `<div><span>${esc(formatDay(c.date))}${c.slot > 1 ? ` · class ${esc(c.slot)}` : ""}</span><span class="${esc(c.status)}">${esc(STATUS_LABEL[c.status] || c.status)}</span></div>`).join("")}</div>
+    <div class="classes">${r.classes.map((c) => `<div><span>${esc(formatDay(c.date))}${c.slot > 1 ? ` · class ${esc(c.slot)}` : ""}${c.section ? ` · ${esc(c.section)}` : ""}</span><span class="${esc(c.status)}">${esc(STATUS_LABEL[c.status] || c.status)}</span></div>`).join("")}</div>
   </div>`).join("");
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <title>${esc(`Attendance record - ${student.name} - ${student.rollNumber}`)}</title><style>${PRINT_CSS}</style></head><body>
