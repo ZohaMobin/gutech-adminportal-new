@@ -54,7 +54,7 @@ const CourseRow = ({ row, open, onToggle }) => (
       <ul className="sar-classes">
         {row.classes.map((c) => (
           <li key={`${c.date}-${c.slot}`} className="sar-class">
-            <span>{formatDay(c.date)}{c.slot > 1 && <small> · class {c.slot}</small>}</span>
+            <span>{formatDay(c.date)}{c.slot > 1 && <small> · class {c.slot}</small>}{c.section && <small> · {c.section}</small>}</span>
             <span className={`sar-status is-${c.status}`}>{STATUS_LABEL[c.status] || c.status}</span>
           </li>
         ))}
